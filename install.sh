@@ -16,10 +16,7 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-# Ensure the script is executable
-chmod +x "$SRC"
-
-# Install into /usr/local/bin
+# Install into /usr/local/bin (install sets the executable bit on the copy)
 install -m 0755 "$SRC" "$TARGET"
 
 echo "Installed lootserve to: $TARGET"
